@@ -1,0 +1,10 @@
+streamlit
+bs4
+cloudscraper
+fpdf
+tqdm
+colorama
+questionary
+rich
+pytz
+pandas

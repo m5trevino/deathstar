@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Death Star | War Room</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">DEATH<span style="color:#d93025">STAR</span></div>
+        <div class="nav-items">
+            <a href="#" id="nav-feed" class="active" onclick="switchView('feed')">INCOMING FEED</a>
+            <a href="#" id="nav-war" onclick="switchView('war_room')">WAR ROOM</a>
+            <a href="#" id="nav-archive" onclick="switchView('archive')">ARCHIVE</a>
+        </div>
+        <div class="nav-right">
+            <button class="btn-launch" onclick="window.location.href='/hunt'">🚀 LAUNCH HUNTER</button>
+        </div>
+    </nav>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="tool-left">
+            <span id="view-label">INCOMING TARGETS</span>
+            <span class="count-badge" id="item-count">0</span>
+        </div>
+        <div class="tool-right">
+            <button class="btn-export" onclick="exportIntel()">📄 EXPORT INTEL</button>
+            <div class="divider-v"></div>
+            <span style="font-size:12px; font-weight:bold; color:#666; margin-right:10px;">SORT BY:</span>
+            <select id="sort-select" onchange="refreshFeed()">
+                <option value="time">Ending Soonest</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="new">Newest Scraped</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="container">
+        <div class="feed-col" id="feed-container"></div>
+        <div class="detail-col" id="detail-view">
+            <div class="empty-state">
+                <i class="bi bi-crosshair" style="font-size: 40px; margin-bottom: 10px;"></i>
+                <div>SELECT A TARGET</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
